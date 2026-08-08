@@ -2,7 +2,7 @@ import { Inter, Cinzel } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PageScrollWrapper from "@/components/PageScrollWrapper";
+import PageScrollWrapper from "@/components/pageScrollWrapper";
 
 const inter = Inter({
   subsets: ["latin"],
