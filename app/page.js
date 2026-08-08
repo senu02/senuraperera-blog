@@ -16,7 +16,6 @@ export default async function HomePage() {
   return (
     <main>
       <Banner />
-
       <section className="py--130">
         <div className="container--85">
           <div className="text-center mb-12">
@@ -53,7 +52,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
       <ContactSection />
     </main>
   );

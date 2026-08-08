@@ -9,17 +9,28 @@ export default function Navbar() {
           className="text--24 lg:text--28 text-charcoal"
           style={{ fontFamily: "var(--font-cinzel)" }}
         >
-          Amber Journal
+          Senura Perera
         </Link>
 
         <nav className="flex items-center space--40">
-          <Link href="/" className="text--16 text-charcoal hover:text-gold transition-colors">
+          <Link
+            href="/"
+            className="text--16 text-charcoal hover:text-gold transition-colors"
+          >
             Home
           </Link>
-          <Link href="/blogs" className="text--16 text-charcoal hover:text-gold transition-colors">
-            Blogs
+
+          <Link
+            href="/blogs"
+            className="text--16 text-charcoal hover:text-gold transition-colors"
+          >
+            Blog
           </Link>
-          <Link href="/contact" className="text--16 text-charcoal hover:text-gold transition-colors">
+
+          <Link
+            href="/contact"
+            className="text--16 text-charcoal hover:text-gold transition-colors"
+          >
             Contact
           </Link>
         </nav>
