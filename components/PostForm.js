@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabaseClient";
 import { CATEGORIES } from "@/lib/categories";
+import RichTextEditor from "./RichTextEditor";
 
 function slugify(text) {
   return text
@@ -22,7 +23,9 @@ export default function PostForm({ initialPost }) {
   const [title, setTitle] = useState(initialPost?.title || "");
   const [excerpt, setExcerpt] = useState(initialPost?.excerpt || "");
   const [content, setContent] = useState(initialPost?.content || "");
-  const [category, setCategory] = useState(initialPost?.category || CATEGORIES[0]);
+  const [category, setCategory] = useState(
+    initialPost?.category || CATEGORIES[0],
+  );
   const [published, setPublished] = useState(initialPost?.published ?? true);
   const [imageFile, setImageFile] = useState(null);
   const [imageUrl, setImageUrl] = useState(initialPost?.cover_image_url || "");
@@ -37,7 +40,6 @@ export default function PostForm({ initialPost }) {
     try {
       let finalImageUrl = imageUrl;
 
-      // Upload new cover image if one was selected
       if (imageFile) {
         const fileExt = imageFile.name.split(".").pop();
         const fileName = `${Date.now()}-${slugify(title)}.${fileExt}`;
@@ -88,7 +90,7 @@ export default function PostForm({ initialPost }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col space--20 max-w-2xl">
+    <form onSubmit={handleSubmit} className="flex flex-col space--20 max-w-3xl">
       <div>
         <label className="block text--14 text-charcoal mb-2">Title</label>
         <input
@@ -128,22 +130,16 @@ export default function PostForm({ initialPost }) {
       </div>
 
       <div>
-        <label className="block text--14 text-charcoal mb-2">
-          Content (one paragraph per line)
-        </label>
-        <textarea
-          required
-          rows={12}
+        <label className="block text--14 text-charcoal mb-2">Content</label>
+        <RichTextEditor
           value={content}
-          onChange={(e) => setContent(e.target.value)}
-          className="w-full bg-white border border-sand rounded-xl px--20 py--15 text--16 text-charcoal outline-none focus:border-gold transition-colors"
+          onChange={setContent}
+          placeholder="Write your story..."
         />
       </div>
 
       <div>
-        <label className="block text--14 text-charcoal mb-2">
-          Cover image
-        </label>
+        <label className="block text--14 text-charcoal mb-2">Cover image</label>
         {imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
           <img

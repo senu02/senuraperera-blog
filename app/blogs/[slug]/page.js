@@ -62,9 +62,7 @@ export default async function BlogPostPage({ params }) {
         )}
 
         <div className="prose-blog text--18">
-          {post.content.split("\n").filter(Boolean).map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
+          <div dangerouslySetInnerHTML={{ __html: post.content }} />
         </div>
 
         <div className="mt-14 text-center">
