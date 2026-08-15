@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { createClient } from "@/lib/supabaseClient";
 
 export default function ContactSection() {
@@ -41,7 +42,13 @@ export default function ContactSection() {
   return (
     <section className="bg-soft-gray py--130">
       <div className="container--50">
-        <div className="text-center mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="text-center mb-12 flex flex-col items-center"
+        >
           <span className="text--14 tracking-[0.3em] uppercase text-gold mb-3 block">
             Get in touch
           </span>
@@ -53,61 +60,103 @@ export default function ContactSection() {
             Let&apos;s connect
           </h2>
 
-          <p className="text--16 text-ash max-w-xl mx-auto mt-4">
+          <motion.span
+            initial={{ width: 0 }}
+            whileInView={{ width: 56 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            className="h-[2px] bg-gold rounded-full mt-4"
+          />
+
+          <p className="text--16 text-ash max-w-xl mx-auto mt-6">
             Have a question, an idea to discuss, or simply want to connect? Feel
             free to send me a message. I&apos;d be happy to hear from you.
           </p>
-        </div>
+        </motion.div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col space--20">
-          <input
-            required
-            type="text"
-            placeholder="Your name"
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="w-full bg-white border border-sand rounded-xl px--20 py--15 text--16 text-charcoal outline-none focus:border-gold transition-colors"
-          />
+        <motion.form
+          onSubmit={handleSubmit}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
+          className="flex flex-col space--20"
+        >
+          <div className="rounded-xl focus-within:shadow-[0_0_0_3px_rgba(142,116,75,0.2)] transition-shadow duration-300">
+            <input
+              required
+              type="text"
+              placeholder="Your name"
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              className="w-full bg-white border border-sand rounded-xl px--20 py--15 text--16 text-charcoal outline-none focus:border-gold transition-colors"
+            />
+          </div>
 
-          <input
-            required
-            type="email"
-            placeholder="Your email address"
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="w-full bg-white border border-sand rounded-xl px--20 py--15 text--16 text-charcoal outline-none focus:border-gold transition-colors"
-          />
+          <div className="rounded-xl focus-within:shadow-[0_0_0_3px_rgba(142,116,75,0.2)] transition-shadow duration-300">
+            <input
+              required
+              type="email"
+              placeholder="Your email address"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              className="w-full bg-white border border-sand rounded-xl px--20 py--15 text--16 text-charcoal outline-none focus:border-gold transition-colors"
+            />
+          </div>
 
-          <textarea
-            required
-            rows={5}
-            placeholder="Write your message..."
-            value={form.message}
-            onChange={(e) => setForm({ ...form, message: e.target.value })}
-            className="w-full bg-white border border-sand rounded-xl px--20 py--15 text--16 text-charcoal outline-none focus:border-gold transition-colors resize-none"
-          />
+          <div className="rounded-xl focus-within:shadow-[0_0_0_3px_rgba(142,116,75,0.2)] transition-shadow duration-300">
+            <textarea
+              required
+              rows={5}
+              placeholder="Write your message..."
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value })}
+              className="w-full bg-white border border-sand rounded-xl px--20 py--15 text--16 text-charcoal outline-none focus:border-gold transition-colors resize-none"
+            />
+          </div>
 
-          <button
+          <motion.button
             type="submit"
             disabled={status === "loading"}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
             className="bg-gold hover:bg-soft-gold transition-colors text-cream text--16 py--15 rounded-full disabled:opacity-60 cursor-pointer"
           >
             {status === "loading" ? "Sending..." : "Send message"}
-          </button>
+          </motion.button>
 
-          {status === "success" && (
-            <p className="text--14 text-center" style={{ color: "#4a7c59" }}>
-              Thank you for reaching out. Your message has been sent
-              successfully.
-            </p>
-          )}
+          <AnimatePresence mode="wait">
+            {status === "success" && (
+              <motion.p
+                key="success"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3 }}
+                className="text--14 text-center"
+                style={{ color: "#4a7c59" }}
+              >
+                Thank you for reaching out. Your message has been sent
+                successfully.
+              </motion.p>
+            )}
 
-          {status === "error" && (
-            <p className="text--14 text-center" style={{ color: "#b3491f" }}>
-              Something went wrong while sending your message. Please try again.
-            </p>
-          )}
-        </form>
+            {status === "error" && (
+              <motion.p
+                key="error"
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3 }}
+                className="text--14 text-center"
+                style={{ color: "#b3491f" }}
+              >
+                Something went wrong while sending your message. Please try
+                again.
+              </motion.p>
+            )}
+          </AnimatePresence>
+        </motion.form>
       </div>
     </section>
   );
