@@ -52,3 +52,6 @@ create policy "Authenticated can delete novels"
 on novels for delete
 to authenticated
 using (true);
+
+-- Make the API see the new table immediately
+notify pgrst, 'reload schema';

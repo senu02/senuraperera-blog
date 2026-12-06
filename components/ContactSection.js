@@ -2,31 +2,37 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { createClient } from "@/lib/supabaseClient";
 
 export default function ContactSection() {
   const [form, setForm] = useState({
     name: "",
     email: "",
     message: "",
+    website: "",
   });
 
   const [status, setStatus] = useState("idle");
+  const [errorMsg, setErrorMsg] = useState("");
 
   async function handleSubmit(e) {
     e.preventDefault();
     setStatus("loading");
 
-    const supabase = createClient();
+    setErrorMsg("");
 
-    const { error } = await supabase.from("messages").insert({
-      name: form.name,
-      email: form.email,
-      message: form.message,
-    });
-
-    if (error) {
-      console.error(error);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Request failed");
+      }
+    } catch (err) {
+      console.error(err);
+      setErrorMsg(err.message);
       setStatus("error");
       return;
     }
@@ -36,6 +42,7 @@ export default function ContactSection() {
       name: "",
       email: "",
       message: "",
+      website: "",
     });
   }
 
@@ -82,6 +89,17 @@ export default function ContactSection() {
           transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
           className="flex flex-col space--20"
         >
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={form.website}
+            onChange={(e) => setForm({ ...form, website: e.target.value })}
+            className="hidden"
+          />
+
           <div className="rounded-xl focus-within:shadow-[0_0_0_3px_rgba(142,116,75,0.2)] transition-shadow duration-300">
             <input
               required
@@ -151,8 +169,8 @@ export default function ContactSection() {
                 className="text--14 text-center"
                 style={{ color: "#b3491f" }}
               >
-                Something went wrong while sending your message. Please try
-                again.
+                {errorMsg ||
+                  "Something went wrong while sending your message. Please try again."}
               </motion.p>
             )}
           </AnimatePresence>
