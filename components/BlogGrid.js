@@ -5,11 +5,12 @@ import BlogCard from "./BlogCard";
 
 export default function BlogGrid({
   posts,
+  initialCategory = "All",
   basePath = "/blogs",
   placeholder,
   emptyText = "No stories in this category yet.",
 }) {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
 
   const categories = useMemo(() => {
     const unique = Array.from(new Set(posts.map((p) => p.category)));

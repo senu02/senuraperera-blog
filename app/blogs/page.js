@@ -5,7 +5,8 @@ export const metadata = {
   title: "Blogs — Amber Journal",
 };
 
-export default async function BlogsPage() {
+export default async function BlogsPage({ searchParams }) {
+  const { category } = (await searchParams) || {};
   const supabase = await createClient();
   const { data: posts } = await supabase
     .from("posts")
@@ -28,7 +29,7 @@ export default async function BlogsPage() {
           </h1>
         </div>
 
-        <BlogGrid posts={posts || []} />
+        <BlogGrid posts={posts || []} initialCategory={category || "All"} />
       </div>
     </main>
   );

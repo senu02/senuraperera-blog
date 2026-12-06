@@ -6,37 +6,37 @@ export default function Navbar() {
       <div className="container--90 flex items-center justify-between py--20">
         <Link
           href="/"
-          className="text--24 lg:text--28 text-charcoal"
+          className="text-[19px] md:text--24 lg:text--28 text-charcoal whitespace-nowrap"
           style={{ fontFamily: "var(--font-cinzel)" }}
         >
           Senura Perera
         </Link>
 
-        <nav className="flex items-center space--40">
+        <nav className="flex items-center gap-4 md:gap-8 lg:gap-10">
           <Link
             href="/"
-            className="text--16 text-charcoal hover:text-gold transition-colors"
+            className="hidden md:inline text-[14px] md:text--16 text-charcoal hover:text-gold transition-colors"
           >
             Home
           </Link>
 
           <Link
             href="/blogs"
-            className="text--16 text-charcoal hover:text-gold transition-colors"
+            className="text-[14px] md:text--16 text-charcoal hover:text-gold transition-colors"
           >
             Blog
           </Link>
 
           <Link
             href="/novels"
-            className="text--16 text-charcoal hover:text-gold transition-colors"
+            className="text-[14px] md:text--16 text-charcoal hover:text-gold transition-colors"
           >
             Novels
           </Link>
 
           <Link
             href="/contact"
-            className="text--16 text-charcoal hover:text-gold transition-colors"
+            className="text-[14px] md:text--16 text-charcoal hover:text-gold transition-colors"
           >
             Contact
           </Link>
