@@ -15,7 +15,14 @@ function slugify(text) {
     .replace(/^-+|-+$/g, "");
 }
 
-export default function PostForm({ initialPost }) {
+export default function PostForm({
+  initialPost,
+  table = "posts",
+  categories = CATEGORIES,
+  categoryLabel = "Category",
+  redirectTo = "/admin/dashboard",
+  noun = "story",
+}) {
   const router = useRouter();
   const supabase = createClient();
   const isEditing = Boolean(initialPost);
@@ -24,7 +31,7 @@ export default function PostForm({ initialPost }) {
   const [excerpt, setExcerpt] = useState(initialPost?.excerpt || "");
   const [content, setContent] = useState(initialPost?.content || "");
   const [category, setCategory] = useState(
-    initialPost?.category || CATEGORIES[0],
+    initialPost?.category || categories[0],
   );
   const [published, setPublished] = useState(initialPost?.published ?? true);
   const [imageFile, setImageFile] = useState(null);
@@ -68,19 +75,19 @@ export default function PostForm({ initialPost }) {
 
       if (isEditing) {
         const { error: updateError } = await supabase
-          .from("posts")
+          .from(table)
           .update(payload)
           .eq("id", initialPost.id);
         if (updateError) throw updateError;
       } else {
         const slug = slugify(title) + "-" + Date.now().toString().slice(-5);
         const { error: insertError } = await supabase
-          .from("posts")
+          .from(table)
           .insert({ ...payload, slug });
         if (insertError) throw insertError;
       }
 
-      router.push("/admin/dashboard");
+      router.push(redirectTo);
       router.refresh();
     } catch (err) {
       console.error(err);
@@ -103,13 +110,15 @@ export default function PostForm({ initialPost }) {
       </div>
 
       <div>
-        <label className="block text--14 text-charcoal mb-2">Category</label>
+        <label className="block text--14 text-charcoal mb-2">
+          {categoryLabel}
+        </label>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           className="w-full bg-white border border-sand rounded-xl px--20 py--15 text--16 text-charcoal outline-none focus:border-gold transition-colors"
         >
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <option key={cat} value={cat}>
               {cat}
             </option>
@@ -134,7 +143,7 @@ export default function PostForm({ initialPost }) {
         <RichTextEditor
           value={content}
           onChange={setContent}
-          placeholder="Write your story..."
+          placeholder={`Write your ${noun}...`}
         />
       </div>
 
@@ -177,7 +186,11 @@ export default function PostForm({ initialPost }) {
         disabled={saving}
         className="bg-gold hover:bg-soft-gold transition-colors text-cream text--16 py--15 rounded-full disabled:opacity-60 cursor-pointer"
       >
-        {saving ? "Saving..." : isEditing ? "Update story" : "Publish story"}
+        {saving
+          ? "Saving..."
+          : isEditing
+            ? `Update ${noun}`
+            : `Publish ${noun}`}
       </button>
     </form>
   );

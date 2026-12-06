@@ -1,7 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export default function BlogCard({ post }) {
+export default function BlogCard({
+  post,
+  basePath = "/blogs",
+  placeholder = "📰",
+}) {
   const date = new Date(post.created_at).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -10,7 +14,7 @@ export default function BlogCard({ post }) {
 
   return (
     <Link
-      href={`/blogs/${post.slug}`}
+      href={`${basePath}/${post.slug}`}
       className="group block bg-white rounded-card-scale overflow-hidden border border-sand hover:shadow-xl transition-shadow"
     >
       <div className="relative w-full aspect-[4/3] bg-soft-gray overflow-hidden">
@@ -23,7 +27,7 @@ export default function BlogCard({ post }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text--40 text-ash">
-            📰
+            {placeholder}
           </div>
         )}
         <span className="absolute top-4 left-4 bg-charcoal/80 text-cream text--12 uppercase tracking-wider px-3 py-1 rounded-full">

@@ -28,6 +28,13 @@ export default function Navbar() {
           </Link>
 
           <Link
+            href="/novels"
+            className="text--16 text-charcoal hover:text-gold transition-colors"
+          >
+            Novels
+          </Link>
+
+          <Link
             href="/contact"
             className="text--16 text-charcoal hover:text-gold transition-colors"
           >

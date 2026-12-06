@@ -3,7 +3,12 @@
 import { useMemo, useState } from "react";
 import BlogCard from "./BlogCard";
 
-export default function BlogGrid({ posts }) {
+export default function BlogGrid({
+  posts,
+  basePath = "/blogs",
+  placeholder,
+  emptyText = "No stories in this category yet.",
+}) {
   const [activeCategory, setActiveCategory] = useState("All");
 
   const categories = useMemo(() => {
@@ -36,12 +41,17 @@ export default function BlogGrid({ posts }) {
 
       {filtered.length === 0 ? (
         <p className="text-center text--16 text-text-gray py--60">
-          No stories in this category yet.
+          {emptyText}
         </p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 space--30">
           {filtered.map((post) => (
-            <BlogCard key={post.id} post={post} />
+            <BlogCard
+              key={post.id}
+              post={post}
+              basePath={basePath}
+              placeholder={placeholder}
+            />
           ))}
         </div>
       )}

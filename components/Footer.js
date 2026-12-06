@@ -33,6 +33,13 @@ export default function Footer() {
           </Link>
 
           <Link
+            href="/novels"
+            className="text--14 text-ash hover:text-light-gold transition-colors"
+          >
+            Novels
+          </Link>
+
+          <Link
             href="/contact"
             className="text--14 text-ash hover:text-light-gold transition-colors"
           >
